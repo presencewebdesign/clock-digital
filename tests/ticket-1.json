@@ -1,0 +1,69 @@
+{
+  "tests": [
+    {
+      "check": "Open index.html in a browser. The page title and visible heading both say “Clock Watch”, and the page shows “Your local time”, a numbered analogue dial, and a digital HH:MM:SS value.",
+      "steps": [
+        { "do": "see", "role": "document", "name": "Clock Watch" },
+        { "do": "see", "role": "heading", "name": "Clock Watch" },
+        { "do": "see", "text": "Your local time" },
+        { "do": "see", "role": "img", "name": "Analogue clock, 300 pixel dial" },
+        { "do": "see", "text": "1" },
+        { "do": "see", "text": "2" },
+        { "do": "see", "text": "3" },
+        { "do": "see", "text": "4" },
+        { "do": "see", "text": "5" },
+        { "do": "see", "text": "6" },
+        { "do": "see", "text": "7" },
+        { "do": "see", "text": "8" },
+        { "do": "see", "text": "9" },
+        { "do": "see", "text": "10" },
+        { "do": "see", "text": "11" },
+        { "do": "see", "text": "12" },
+        { "do": "see", "role": "timer", "name": "Digital time, 24-hour HH:MM:SS" }
+      ]
+    },
+    {
+      "check": "Compare the digital display with the device’s local 24-hour clock. It matches, includes leading zeroes where needed, and changes on the next second.",
+      "steps": [
+        { "do": "see", "role": "timer", "name": "Digital time, 24-hour HH:MM:SS" },
+        { "do": "gone", "text": "Time unavailable" },
+        { "do": "wait", "seconds": 1 },
+        { "do": "see", "role": "timer", "name": "Digital time, 24-hour HH:MM:SS" }
+      ]
+    },
+    {
+      "check": "Open the page at 390px wide and 1280px wide. At 390px the dial and digital time stack without horizontal scrolling; at 1280px they sit side by side as specified.",
+      "steps": [
+        { "do": "open", "path": "index.html", "screen": "phone", "dark": false },
+        { "do": "fits" },
+        { "do": "see", "role": "main", "name": "Stacked clock layout" },
+        { "do": "see", "role": "img", "name": "Analogue clock, 300 pixel dial" },
+        { "do": "see", "role": "region", "name": "Digital clock below the dial" },
+        { "do": "resize", "width": 632, "height": 900 },
+        { "do": "fits" },
+        { "do": "see", "role": "main", "name": "Side-by-side clock layout" },
+        { "do": "see", "role": "img", "name": "Analogue clock, 400 pixel dial" },
+        { "do": "see", "role": "region", "name": "Digital clock to the right of the dial" },
+        { "do": "open", "path": "index.html", "screen": "computer", "dark": false },
+        { "do": "fits" },
+        { "do": "see", "role": "main", "name": "Side-by-side clock layout" },
+        { "do": "see", "role": "img", "name": "Analogue clock, 400 pixel dial" },
+        { "do": "see", "role": "region", "name": "Digital clock to the right of the dial" }
+      ]
+    },
+    {
+      "check": "Check the page for theme, format, date, timezone, alarm, stopwatch, timer, or customisation controls. None are present.",
+      "steps": [
+        { "do": "gone", "text": "Theme" },
+        { "do": "gone", "text": "12-hour" },
+        { "do": "gone", "text": "24-hour" },
+        { "do": "gone", "text": "Date" },
+        { "do": "gone", "text": "Timezone" },
+        { "do": "gone", "text": "Alarm" },
+        { "do": "gone", "text": "Stopwatch" },
+        { "do": "gone", "text": "Timer" },
+        { "do": "gone", "text": "Customisation" }
+      ]
+    }
+  ]
+}

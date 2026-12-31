@@ -1,0 +1,152 @@
+{
+  "tests": [
+    {
+      "check": "Open the app and watch the second hand between two digital second changes. The hand moves smoothly rather than jumping once per second.",
+      "steps": [
+        {
+          "do": "see",
+          "role": "img",
+          "name": "Analogue clock, 300 pixel dial"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time, 24-hour HH:MM:SS"
+        },
+        {
+          "do": "wait",
+          "seconds": 1.2
+        },
+        {
+          "do": "see",
+          "role": "img",
+          "name": "Analogue clock, 300 pixel dial"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time, 24-hour HH:MM:SS"
+        }
+      ]
+    },
+    {
+      "check": "Compare the digital display and all three hand positions with the device’s local time. They represent the same time, including the minute and hour hand’s fractional positions.",
+      "steps": [
+        {
+          "do": "see",
+          "role": "img",
+          "name": "Analogue clock, 300 pixel dial"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time, 24-hour HH:MM:SS"
+        }
+      ]
+    },
+    {
+      "check": "Reload the page repeatedly and switch between hidden and visible states. Each page instance shows one clock, and the hands continue to update without duplicate motion loops.",
+      "steps": [
+        {
+          "do": "see",
+          "role": "img",
+          "name": "Analogue clock, 300 pixel dial"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time, 24-hour HH:MM:SS"
+        },
+        {
+          "do": "reopen"
+        },
+        {
+          "do": "see",
+          "role": "img",
+          "name": "Analogue clock, 300 pixel dial"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time, 24-hour HH:MM:SS"
+        },
+        {
+          "do": "reopen"
+        },
+        {
+          "do": "see",
+          "role": "img",
+          "name": "Analogue clock, 300 pixel dial"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time, 24-hour HH:MM:SS"
+        }
+      ]
+    },
+    {
+      "check": "The digital display uses the 24-hour HH:MM:SS format.",
+      "steps": [
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time, 24-hour HH:MM:SS"
+        }
+      ]
+    },
+    {
+      "check": "The clock layout is stacked on a phone and side-by-side when the available width supports it.",
+      "steps": [
+        {
+          "do": "see",
+          "role": "main",
+          "name": "Stacked clock layout"
+        },
+        {
+          "do": "open",
+          "path": "index.html",
+          "screen": "phone sideways",
+          "dark": false
+        },
+        {
+          "do": "see",
+          "role": "main",
+          "name": "Side-by-side clock layout"
+        },
+        {
+          "do": "open",
+          "path": "index.html",
+          "screen": "computer",
+          "dark": false
+        },
+        {
+          "do": "see",
+          "role": "main",
+          "name": "Side-by-side clock layout"
+        }
+      ]
+    },
+    {
+      "check": "The dial size description matches the displayed dial size on phone and computer layouts.",
+      "steps": [
+        {
+          "do": "see",
+          "role": "img",
+          "name": "Analogue clock, 300 pixel dial"
+        },
+        {
+          "do": "open",
+          "path": "index.html",
+          "screen": "computer",
+          "dark": false
+        },
+        {
+          "do": "see",
+          "role": "img",
+          "name": "Analogue clock, 400 pixel dial"
+        }
+      ]
+    }
+  ]
+}
