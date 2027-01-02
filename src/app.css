@@ -1,6 +1,4 @@
 :root {
-  color-scheme: light dark;
-
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -57,15 +55,46 @@ body {
   font-family: var(--font-family);
 }
 
+button {
+  color: inherit;
+  font: inherit;
+}
+
 .app-shell {
-  width: min(1040px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: var(--space-4) 0;
+  --color-accent: var(--color-second-hand);
+  --color-control-selected: #08785E;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: var(--space-4) 20px;
+  background: var(--color-page);
+  color: var(--color-primary);
+  color-scheme: light;
+}
+
+.app-shell.theme-dark {
+  --color-page: var(--color-dark-page);
+  --color-dial: var(--color-dark-dial);
+  --color-primary: var(--color-dark-primary);
+  --color-secondary: var(--color-dark-secondary);
+  --color-markings: var(--color-dark-markings);
+  --color-hour-hand: var(--color-dark-hour-hand);
+  --color-minute-hand: var(--color-dark-minute-hand);
+  --color-second-hand: var(--color-dark-second-hand);
+  --color-pivot: var(--color-dark-pivot);
+  --color-control-selected: var(--color-dark-second-hand);
+
+  color-scheme: dark;
 }
 
 .page-header {
-  margin-bottom: var(--space-4);
-  text-align: center;
+  display: flex;
+  width: min(1040px, 100%);
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0 auto var(--space-4);
 }
 
 .page-header h1 {
@@ -75,11 +104,33 @@ body {
   line-height: 1.4;
 }
 
+.theme-toggle {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-other);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--color-markings);
+}
+
+.theme-toggle:focus-visible,
+.format-options button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .clock-layout {
   display: flex;
+  width: min(1040px, 100%);
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
+  margin: 0 auto;
 }
 
 .dial {
@@ -188,16 +239,21 @@ body {
 }
 
 .digital-clock {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
+  display: grid;
+  width: 100%;
   min-width: 0;
+  grid-template-areas:
+    "label"
+    "time"
+    "controls"
+    "details";
+  justify-items: center;
   text-align: center;
 }
 
 .local-time-label {
-  margin: 0;
+  grid-area: label;
+  margin: 0 0 4px;
   color: var(--color-secondary);
   font-size: var(--font-size-label);
   font-weight: var(--font-weight-label);
@@ -205,13 +261,92 @@ body {
 }
 
 .digital-time {
+  grid-area: time;
+  max-width: 100%;
   color: var(--color-primary);
-  font-size: var(--font-size-digital);
+  font-size: clamp(30px, 10vw, var(--font-size-digital));
   font-weight: var(--font-weight-digital);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
   line-height: 1.2;
   white-space: nowrap;
+}
+
+.date-details {
+  grid-area: details;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  margin-top: var(--space-3);
+  color: var(--color-secondary);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  line-height: 1.5;
+}
+
+.date-label,
+.timezone-label {
+  margin: 0;
+}
+
+.format-control {
+  grid-area: controls;
+  min-width: 0;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.format-control legend {
+  margin: 0 auto var(--space-1);
+  padding: 0;
+  color: var(--color-secondary);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+}
+
+.format-options {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.format-options button {
+  width: 120px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-other);
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-label);
+  cursor: pointer;
+}
+
+.format-options button[aria-pressed="true"] {
+  border: 2px solid var(--color-control-selected);
+  background: var(--color-control-selected);
+  color: var(--color-dial);
+  font-weight: 700;
+}
+
+.format-options button:not([aria-pressed="true"]):hover {
+  background: var(--color-markings);
+}
+
+.format-options button[aria-pressed="true"]:hover {
+  border-color: var(--color-accent);
+  background: var(--color-markings);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+  color: var(--color-primary);
+}
+
+.format-options button:active {
+  border-color: var(--color-control-selected);
+  background: var(--color-control-selected);
+  color: var(--color-dial);
 }
 
 @media (min-width: 900px) {
@@ -232,24 +367,34 @@ body {
   }
 
   .digital-clock {
-    align-items: flex-start;
+    grid-template-areas:
+      "label"
+      "time"
+      "details"
+      "controls";
+    justify-items: start;
     text-align: left;
   }
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
+  .digital-time {
+    font-size: var(--font-size-digital);
+  }
 
-    --color-page: var(--color-dark-page);
-    --color-dial: var(--color-dark-dial);
-    --color-primary: var(--color-dark-primary);
-    --color-secondary: var(--color-dark-secondary);
-    --color-markings: var(--color-dark-markings);
-    --color-hour-hand: var(--color-dark-hour-hand);
-    --color-minute-hand: var(--color-dark-minute-hand);
-    --color-second-hand: var(--color-dark-second-hand);
-    --color-pivot: var(--color-dark-pivot);
+  .date-details {
+    align-items: flex-start;
+    margin-top: var(--space-2);
+  }
+
+  .format-control {
+    margin-top: var(--space-3);
+  }
+
+  .format-control legend {
+    margin-left: 0;
+  }
+
+  .format-options {
+    justify-content: flex-start;
   }
 }
 
@@ -258,5 +403,6 @@ body {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    transition: none !important;
   }
 }

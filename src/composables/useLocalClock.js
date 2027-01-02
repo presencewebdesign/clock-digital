@@ -1,11 +1,62 @@
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+
+function getLocalTimeZone() {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "Local time zone";
+  } catch {
+    return "Local time zone";
+  }
+}
+
+function formatLocalDate(date) {
+  if (!date) {
+    return "Date unavailable";
+  }
+
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric"
+    }).formatToParts(date);
+    const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+    if (!values.weekday || !values.month || !values.day) {
+      return "Date unavailable";
+    }
+
+    return `${values.weekday}, ${values.month} ${values.day}`;
+  } catch {
+    return "Date unavailable";
+  }
+}
 
 export function useLocalClock() {
   const currentTime = ref(null);
-  const digitalTime = ref("Time unavailable");
+  const timeFormat = ref("24-hour");
   const hourRotation = ref(0);
   const minuteRotation = ref(0);
   const secondRotation = ref(0);
+  const timeZone = getLocalTimeZone();
+
+  const digitalTime = computed(() => {
+    if (!currentTime.value) {
+      return "Time unavailable";
+    }
+
+    const hours = currentTime.value.getHours();
+    const minutes = String(currentTime.value.getMinutes()).padStart(2, "0");
+    const seconds = String(currentTime.value.getSeconds()).padStart(2, "0");
+
+    if (timeFormat.value === "12-hour") {
+      const displayHour = hours % 12 || 12;
+      const period = hours < 12 ? "AM" : "PM";
+      return `${displayHour}:${minutes}:${seconds} ${period}`;
+    }
+
+    return `${String(hours).padStart(2, "0")}:${minutes}:${seconds}`;
+  });
+
+  const dateLabel = computed(() => formatLocalDate(currentTime.value));
 
   let animationFrameId = null;
   let timeoutId = null;
@@ -51,15 +102,9 @@ export function useLocalClock() {
         seconds / 3600 +
         handMilliseconds / 3600000
       );
-      digitalTime.value = [
-        String(hours).padStart(2, "0"),
-        String(minutes).padStart(2, "0"),
-        String(seconds).padStart(2, "0")
-      ].join(":");
     } catch {
       currentTime.value = null;
       setHandsToTwelve();
-      digitalTime.value = "Time unavailable";
     }
   }
 
@@ -139,9 +184,12 @@ export function useLocalClock() {
 
   return {
     currentTime,
+    dateLabel,
     digitalTime,
     hourRotation,
     minuteRotation,
-    secondRotation
+    secondRotation,
+    timeFormat,
+    timeZone
   };
 }
