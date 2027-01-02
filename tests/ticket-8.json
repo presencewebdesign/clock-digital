@@ -1,0 +1,67 @@
+{
+  "tests": [
+    {
+      "check": "Open the app and click 12-hour. That button shows selected, the 24-hour button is not selected, and the digital display shows the current local time with AM or PM.",
+      "steps": [
+        { "do": "click", "role": "button", "name": "12-hour" },
+        { "do": "see", "role": "timer", "name": "Digital time, 12-hour h:mm:ss AM/PM" }
+      ]
+    },
+    {
+      "check": "Click 24-hour. That button shows selected, the 12-hour button is not selected, and the digital display shows the current local time in `HH:mm:ss` form, including a leading zero for hours below 10.",
+      "steps": [
+        { "do": "click", "role": "button", "name": "24-hour" },
+        { "do": "see", "role": "timer", "name": "Digital time, 24-hour HH:MM:SS" }
+      ]
+    },
+    {
+      "check": "Switch back and forth several times. Each click immediately updates the selected button and display, and the display continues advancing with the clock.",
+      "steps": [
+        { "do": "click", "role": "button", "name": "12-hour" },
+        { "do": "see", "role": "timer", "name": "Digital time, 12-hour h:mm:ss AM/PM" },
+        { "do": "click", "role": "button", "name": "24-hour" },
+        { "do": "see", "role": "timer", "name": "Digital time, 24-hour HH:MM:SS" },
+        { "do": "click", "role": "button", "name": "12-hour" },
+        { "do": "click", "role": "button", "name": "24-hour" },
+        { "do": "wait", "seconds": 2 },
+        { "do": "see", "role": "timer", "name": "Digital time, 24-hour HH:MM:SS" }
+      ]
+    },
+    {
+      "check": "With either format selected, confirm the analogue hands still show the current local time and the date and timezone remain unchanged.",
+      "steps": [
+        { "do": "click", "role": "button", "name": "12-hour" },
+        { "do": "see", "role": "img", "name": "Analogue clock, 300 pixel dial" },
+        { "do": "see", "text": "Your local time" },
+        { "do": "click", "role": "button", "name": "24-hour" },
+        { "do": "see", "role": "img", "name": "Analogue clock, 300 pixel dial" },
+        { "do": "see", "text": "Your local time" }
+      ]
+    },
+    {
+      "check": "At 390px and 1280px viewport widths, click both format buttons and confirm they remain visible, usable, and in the existing layout.",
+      "steps": [
+        { "do": "resize", "width": 390, "height": 844 },
+        { "do": "click", "role": "button", "name": "12-hour" },
+        { "do": "click", "role": "button", "name": "24-hour" },
+        { "do": "fits" },
+        { "do": "resize", "width": 1280, "height": 800 },
+        { "do": "click", "role": "button", "name": "12-hour" },
+        { "do": "click", "role": "button", "name": "24-hour" },
+        { "do": "fits" }
+      ]
+    },
+    {
+      "check": "Use Tab to focus each format button and press Enter or Space. Confirm the same selection and display changes occur, with the existing visible focus indication.",
+      "steps": [
+        { "do": "press", "key": "Tab" },
+        { "do": "press", "key": "Tab" },
+        { "do": "press", "key": "Enter" },
+        { "do": "see", "role": "timer", "name": "Digital time, 12-hour h:mm:ss AM/PM" },
+        { "do": "press", "key": "Tab" },
+        { "do": "press", "key": "Space" },
+        { "do": "see", "role": "timer", "name": "Digital time, 24-hour HH:MM:SS" }
+      ]
+    }
+  ]
+}

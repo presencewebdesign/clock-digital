@@ -349,17 +349,17 @@ button {
   color: var(--color-dial);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 632px) {
   .clock-layout {
     display: grid;
-    grid-template-columns: 420px minmax(0, 1fr);
+    grid-template-columns: 400px minmax(0, 1fr);
     justify-content: center;
     align-items: center;
-    gap: 40px;
+    gap: 20px;
   }
 
   .dial {
-    width: 420px;
+    width: 400px;
   }
 
   .numeral {
@@ -377,7 +377,7 @@ button {
   }
 
   .digital-time {
-    font-size: var(--font-size-digital);
+    font-size: 30px;
   }
 
   .date-details {
@@ -395,6 +395,27 @@ button {
 
   .format-options {
     justify-content: flex-start;
+  }
+}
+
+@media (min-width: 632px) and (max-width: 711px) {
+  .format-options {
+    gap: 8px;
+  }
+
+  .format-options button {
+    width: 76px;
+    padding: 0 8px;
+  }
+}
+
+@media (min-width: 900px) {
+  .clock-layout {
+    gap: 40px;
+  }
+
+  .digital-time {
+    font-size: var(--font-size-digital);
   }
 }
 
