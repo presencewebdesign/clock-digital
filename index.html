@@ -1,44 +1,13 @@
 <!doctype html>
-<html lang="en" aria-label="Clock Watch">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clock Watch</title>
-  <link rel="stylesheet" href="app.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <div class="app-shell">
-    <header class="page-header">
-      <h1>Clock Watch</h1>
-    </header>
-
-    <main id="clock-layout" class="clock-layout" aria-label="Stacked clock layout">
-      <div class="dial" role="img" aria-label="Analogue clock">
-        <span class="numeral numeral-1" aria-hidden="true">1</span>
-        <span class="numeral numeral-2" aria-hidden="true">2</span>
-        <span class="numeral numeral-3" aria-hidden="true">3</span>
-        <span class="numeral numeral-4" aria-hidden="true">4</span>
-        <span class="numeral numeral-5" aria-hidden="true">5</span>
-        <span class="numeral numeral-6" aria-hidden="true">6</span>
-        <span class="numeral numeral-7" aria-hidden="true">7</span>
-        <span class="numeral numeral-8" aria-hidden="true">8</span>
-        <span class="numeral numeral-9" aria-hidden="true">9</span>
-        <span class="numeral numeral-10" aria-hidden="true">10</span>
-        <span class="numeral numeral-11" aria-hidden="true">11</span>
-        <span class="numeral numeral-12" aria-hidden="true">12</span>
-
-        <span class="hand hand-hour" aria-hidden="true"></span>
-        <span class="hand hand-minute" aria-hidden="true"></span>
-        <span class="hand hand-second" aria-hidden="true"></span>
-        <span class="pivot" aria-hidden="true"></span>
-      </div>
-
-      <section class="digital-clock" aria-label="Digital clock">
-        <p class="local-time-label">Your local time</p>
-        <time id="digital-time" class="digital-time" role="timer" aria-label="Digital time, 24-hour HH:MM:SS" aria-live="off">Time unavailable</time>
-      </section>
-    </main>
-  </div>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F3F0E8">
+    <title>Clock Watch</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
 </html>

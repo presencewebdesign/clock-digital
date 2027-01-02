@@ -1,15 +1,17 @@
 :root {
+  color-scheme: light dark;
+
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
 
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-size-heading: 18px;
+  --font-size-heading: 20px;
   --font-weight-heading: 700;
   --font-size-label: 14px;
   --font-weight-label: 500;
-  --font-size-digital: 36px;
+  --font-size-digital: 40px;
   --font-weight-digital: 600;
 
   --radius-dial: 50%;
@@ -17,9 +19,9 @@
   --shadow-dial: 0 18px 50px rgba(24,35,31,0.12);
 
   --color-page: #F3F0E8;
+  --color-dial: #FFFEFA;
   --color-primary: #18231F;
   --color-secondary: #64716B;
-  --color-dial: #FFFEFA;
   --color-markings: #D7DED8;
   --color-hour-hand: #18231F;
   --color-minute-hand: #18231F;
@@ -31,11 +33,19 @@
   --color-dark-primary: #F3F0E8;
   --color-dark-secondary: #AAB8B0;
   --color-dark-markings: #34423A;
+  --color-dark-hour-hand: #F3F0E8;
+  --color-dark-minute-hand: #F3F0E8;
   --color-dark-second-hand: #35C69A;
+  --color-dark-pivot: #F3F0E8;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  min-width: 0;
+  min-height: 100%;
 }
 
 body {
@@ -48,10 +58,9 @@ body {
 }
 
 .app-shell {
-  width: min(100% - 40px, 980px);
+  width: min(1040px, calc(100% - 40px));
   margin: 0 auto;
   padding: var(--space-4) 0;
-  container-type: inline-size;
 }
 
 .page-header {
@@ -75,7 +84,7 @@ body {
 
 .dial {
   position: relative;
-  width: min(300px, calc(100vw - 40px));
+  width: min(300px, 100%);
   aspect-ratio: 1;
   flex: 0 0 auto;
   overflow: hidden;
@@ -86,18 +95,31 @@ body {
   mask-image: radial-gradient(circle, #000 99.5%, transparent 100%);
 }
 
-.dial::before {
+.dial::before,
+.dial::after {
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, transparent 0 88%, #000 88.5%);
+  mask-image: radial-gradient(circle, transparent 0 88%, #000 88.5%);
+}
+
+.dial::before {
   background: repeating-conic-gradient(
-    from -0.5deg,
+    from -0.25deg,
     var(--color-markings) 0deg 0.5deg,
     transparent 0.5deg 6deg
   );
-  content: "";
-  -webkit-mask-image: radial-gradient(circle, transparent 0 88%, #000 88.5%);
-  mask-image: radial-gradient(circle, transparent 0 88%, #000 88.5%);
+}
+
+.dial::after {
+  background: repeating-conic-gradient(
+    from -0.6deg,
+    var(--color-markings) 0deg 1.2deg,
+    transparent 1.2deg 30deg
+  );
 }
 
 .numeral {
@@ -192,17 +214,17 @@ body {
   white-space: nowrap;
 }
 
-@container (min-width: 592px) {
+@media (min-width: 900px) {
   .clock-layout {
     display: grid;
-    grid-template-columns: 400px minmax(0, 1fr);
+    grid-template-columns: 420px minmax(0, 1fr);
     justify-content: center;
     align-items: center;
-    gap: 24px;
+    gap: 40px;
   }
 
   .dial {
-    width: 400px;
+    width: 420px;
   }
 
   .numeral {
@@ -212,5 +234,29 @@ body {
   .digital-clock {
     align-items: flex-start;
     text-align: left;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --color-page: var(--color-dark-page);
+    --color-dial: var(--color-dark-dial);
+    --color-primary: var(--color-dark-primary);
+    --color-secondary: var(--color-dark-secondary);
+    --color-markings: var(--color-dark-markings);
+    --color-hour-hand: var(--color-dark-hour-hand);
+    --color-minute-hand: var(--color-dark-minute-hand);
+    --color-second-hand: var(--color-dark-second-hand);
+    --color-pivot: var(--color-dark-pivot);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
   }
 }

@@ -1,0 +1,56 @@
+{
+  "tests": [
+    {
+      "check": "From the project root, follow the README commands and open `http://localhost:5173`; the page opens with the heading `Clock Watch`, a numbered analogue dial and a digital time.",
+      "steps": [
+        {
+          "do": "see",
+          "text": "Clock Watch"
+        },
+        {
+          "do": "see",
+          "role": "img",
+          "name": "Analogue clock with numbers 1 through 12"
+        },
+        {
+          "do": "see",
+          "text": "Your local time"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time, 24-hour HH:MM:SS"
+        }
+      ]
+    },
+    {
+      "check": "Open the page at 390px wide; the dial and digital display fit within the viewport without horizontal scrolling and are stacked vertically.",
+      "steps": [
+        {
+          "do": "fits"
+        },
+        {
+          "do": "see",
+          "role": "main",
+          "name": "Stacked clock layout"
+        }
+      ]
+    },
+    {
+      "check": "Open the page at 1280px wide; the dial is on the left and the digital display is on the right.",
+      "steps": [
+        {
+          "do": "open",
+          "path": "index.html",
+          "screen": "computer",
+          "dark": false
+        },
+        {
+          "do": "see",
+          "role": "main",
+          "name": "Side-by-side clock layout"
+        }
+      ]
+    }
+  ]
+}
