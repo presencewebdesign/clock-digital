@@ -1,0 +1,145 @@
+{
+  "tests": [
+    {
+      "check": "Open the app; `24-hour` is selected, `Use dark theme` is shown, and the digital time uses 24-hour hours with two-digit minutes and seconds.",
+      "steps": [
+        {
+          "do": "see",
+          "role": "button",
+          "name": "24-hour"
+        },
+        {
+          "do": "see",
+          "role": "button",
+          "name": "Use dark theme"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time"
+        }
+      ]
+    },
+    {
+      "check": "Select `12-hour`; the digital time changes to a 12-hour value with the correct AM or PM suffix, and the analogue hands continue moving without jumping.",
+      "steps": [
+        {
+          "do": "click",
+          "role": "button",
+          "name": "12-hour"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time"
+        },
+        {
+          "do": "see",
+          "role": "button",
+          "name": "24-hour"
+        }
+      ]
+    },
+    {
+      "check": "Select `24-hour` again; the time returns to `HH:MM:SS` and the selected button is visibly distinct from the other option.",
+      "steps": [
+        {
+          "do": "click",
+          "role": "button",
+          "name": "24-hour"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time"
+        },
+        {
+          "do": "see",
+          "role": "button",
+          "name": "12-hour"
+        }
+      ]
+    },
+    {
+      "check": "Select `Use dark theme`; the page, dial, text, markings and second hand use the dark palette, and the button now says `Use light theme`. Select it again and confirm the light palette returns.",
+      "steps": [
+        {
+          "do": "click",
+          "role": "button",
+          "name": "Use dark theme"
+        },
+        {
+          "do": "see",
+          "role": "button",
+          "name": "Use light theme"
+        },
+        {
+          "do": "click",
+          "role": "button",
+          "name": "Use light theme"
+        },
+        {
+          "do": "see",
+          "role": "button",
+          "name": "Use dark theme"
+        }
+      ]
+    },
+    {
+      "check": "At 390px and 1280px wide, check that all clock information and controls fit in the layouts described above without horizontal scrolling.",
+      "steps": [
+        {
+          "do": "resize",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "do": "fits"
+        },
+        {
+          "do": "resize",
+          "width": 1280,
+          "height": 900
+        },
+        {
+          "do": "fits"
+        }
+      ]
+    },
+    {
+      "check": "Use Tab and Shift+Tab to reach the controls; focus has a visible accent outline, and pressing Enter or Space changes the focused control's selection.",
+      "steps": [
+        {
+          "do": "press",
+          "key": "Tab"
+        },
+        {
+          "do": "press",
+          "key": "Tab"
+        },
+        {
+          "do": "press",
+          "key": "Enter"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time"
+        },
+        {
+          "do": "press",
+          "key": "Shift+Tab"
+        },
+        {
+          "do": "press",
+          "key": "Space"
+        },
+        {
+          "do": "see",
+          "role": "timer",
+          "name": "Digital time"
+        }
+      ]
+    }
+  ]
+}
